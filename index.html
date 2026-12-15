@@ -6,34 +6,62 @@
 <style>
 :root{--blue:#123b82;--gold:#d6a326;--ink:#17243b;--muted:#68758a;--bg:#f3f6fc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#102e68,var(--blue));color:white;padding:22px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.sub{font-size:13px;opacity:.85;margin-top:5px}
-main{max-width:1080px;margin:26px auto;padding:0 18px}.welcome{background:white;padding:22px;border-radius:18px;box-shadow:0 8px 26px #102b5010}
-h1{font-size:24px;margin:0 0 8px}p{line-height:1.55}.warning{background:#fff6dc;border-left:4px solid var(--gold);padding:12px 14px;border-radius:9px;color:#624b12;font-size:14px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input{flex:1;min-width:190px}
-input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d6deeb;background:white}
-button,.pick{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:700}.pick{display:inline-block;padding:12px 16px;border-radius:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.tile{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #102b5010}.tile img,.tile video{width:100%;height:145px;object-fit:cover;display:block;background:#e6ebf4}.tile div{padding:9px;font-size:13px;overflow-wrap:anywhere}
-.empty{background:white;border:1px dashed #b8c5d9;border-radius:16px;text-align:center;padding:30px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
-@media(max-width:600px){header{padding:18px}.welcome{padding:18px}h1{font-size:21px}}
-</style></head>
+header{background:linear-gradient(120deg,#102e68,var(--blue));color:white;padding:20px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800}.sub{font-size:13px;opacity:.85;margin-top:5px}
+main{max-width:1080px;margin:24px auto;padding:0 18px}.panel{background:white;padding:20px;border-radius:18px;box-shadow:0 8px 26px #102b5010;margin-bottom:18px}
+h1{font-size:23px;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.5}.muted{color:var(--muted);font-size:13px}
+.warning{background:#fff6dc;border-left:4px solid var(--gold);padding:12px 14px;border-radius:9px;color:#624b12;font-size:14px}
+input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d6deeb;background:white;max-width:100%}
+button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:700}button.secondary{background:#e9effa;color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.row input{flex:1;min-width:190px}.hidden{display:none!important}
+.status{padding:10px 12px;border-radius:9px;background:#edf3ff;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.tile{background:white;border:1px solid #e2e8f2;border-radius:14px;overflow:hidden}.tile img,.tile video{width:100%;height:145px;object-fit:cover;display:block;background:#e6ebf4}.tile div{padding:9px;font-size:13px;overflow-wrap:anywhere}.tile button{margin:0 8px 8px;padding:8px 10px;font-size:12px}
+.empty{background:#f9fbff;border:1px dashed #b8c5d9;border-radius:16px;text-align:center;padding:25px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+@media(max-width:600px){header{padding:18px}.panel{padding:16px}h1{font-size:21px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body>
-<header><div><div class="brand">MY PRIVATE GALLERY</div><div class="sub">Your personal photo & video space</div></div><div class="sub">Android + Website project</div></header>
+<header><div><div class="brand">MY PRIVATE GALLERY</div><div class="sub">Your personal photo & video space</div></div><div class="sub">Private family accounts · Android + Website</div></header>
 <main>
-<section class="welcome"><h1>Welcome to your gallery</h1>
-<p>A clean place to organise your photo and video memories. This is the first working website preview.</p>
-<div class="warning"><strong>Privacy notice:</strong> This preview only displays files you select temporarily in this browser tab. It does not upload, back up, or sync files. Do not use a shared device for private media.</div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search selected files…" aria-label="Search selected files"><label class="pick" for="media">Choose photos & videos</label><input id="media" type="file" accept="image/*,video/*" multiple hidden></div>
-<div id="count" class="sub" style="color:#68758a;margin-bottom:12px">No files selected</div>
-<div id="gallery" class="empty">Choose photos or videos to preview them here. Your originals remain on your phone.</div>
+<section class="panel">
+<h1>Welcome to your private gallery</h1>
+<p class="muted">Each family member uses a separate login. Your files are stored in a private area and are not public.</p>
+<div class="warning"><strong>Important:</strong> This website is connected to the private gallery storage. Upload only after signing in. Current upload limit is 50 MB per file. Phone originals are never deleted by this website.</div>
 </section>
-</main><footer>MY PRIVATE GALLERY · Private by design · Preview only</footer>
+<section class="panel" id="authPanel">
+<h2>Sign in or create your own account</h2>
+<p class="muted">Use a separate email and password for each person. Do not share passwords or OTPs.</p>
+<div class="row"><input id="email" type="email" autocomplete="email" placeholder="Your email address"></div>
+<div class="row"><input id="password" type="password" autocomplete="current-password" placeholder="Password (at least 8 characters)"></div>
+<div class="row"><button id="signup">Create account</button><button id="signin" class="secondary">Sign in</button></div>
+<div id="authStatus" class="status" role="status">Not signed in.</div>
+</section>
+<section class="panel hidden" id="galleryPanel">
+<div class="row" style="justify-content:space-between;align-items:center"><div><h2>Your private files</h2><div class="muted" id="accountLabel"></div></div><button id="logout" class="secondary">Sign out</button></div>
+<div class="row"><input id="media" type="file" accept="image/*,video/*" multiple><button id="upload">Upload selected files</button></div>
+<div id="uploadStatus" class="status">Your private gallery is ready.</div>
+<div id="gallery" class="grid" style="margin-top:16px"><div class="empty">No files uploaded yet.</div></div>
+</section>
+</main>
+<footer>MY PRIVATE GALLERY · Private by design · Keep your sign-in details safe</footer>
 <script>
-const picker=document.getElementById('media'),gallery=document.getElementById('gallery'),count=document.getElementById('count'),search=document.getElementById('search');let items=[];
-picker.addEventListener('change',()=>{items.forEach(x=>URL.revokeObjectURL(x.url));items=Array.from(picker.files||[]).map(file=>({file,url:URL.createObjectURL(file)}));render()});
-search.addEventListener('input',render);
-function render(){const q=search.value.trim().toLowerCase(),shown=items.filter(x=>x.file.name.toLowerCase().includes(q));count.textContent=items.length?items.length+' file(s) selected in this tab':'No files selected';gallery.className=shown.length?'grid':'empty';gallery.replaceChildren();if(!shown.length){gallery.textContent=items.length?'No matching files.':'Choose photos or videos to preview them here. Your originals remain on your phone.';return}
-shown.forEach(x=>{const tile=document.createElement('article');tile.className='tile';const media=document.createElement(x.file.type.startsWith('video/')?'video':'img');media.src=x.url;if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata'}else media.alt=x.file.name;const name=document.createElement('div');name.textContent=x.file.name;tile.append(media,name);gallery.append(tile)})}
-window.addEventListener('pagehide',()=>items.forEach(x=>URL.revokeObjectURL(x.url)));
-</script></body></html>
+const SUPABASE_URL='https://haqbwxsrgnentmihtitq.supabase.co';
+const SUPABASE_KEY='sb_publishable_wuJBDybObpN7i7bTxx8VTA_gmlkCp5w';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+function say(id,msg){$(id).textContent=msg}
+function safeName(name){return name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100)||'media'}
+async function refreshSession(){const {data,error}=await client.auth.getSession();if(error){say('authStatus',error.message);return}setUser(data.session?.user||null)}
+function setUser(user){currentUser=user;$('authPanel').classList.toggle('hidden',!!user);$('galleryPanel').classList.toggle('hidden',!user);if(user){$('accountLabel').textContent='Signed in as '+user.email;loadFiles()}else{$('accountLabel').textContent='';$('gallery').replaceChildren();$('gallery').textContent='Sign in to view your private files.'}}
+$('signup').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){say('authStatus','Enter your email and a password with at least 8 characters.');return}say('authStatus','Creating your account…');const {data,error}=await client.auth.signUp({email,password});if(error){say('authStatus',error.message);return}say('authStatus',data.session?'Account created. You are signed in.':'Account request sent. Check your email to confirm, then sign in.');if(data.session)setUser(data.user)};
+$('signin').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){say('authStatus','Enter your email and password.');return}say('authStatus','Signing in…');const {data,error}=await client.auth.signInWithPassword({email,password});if(error){say('authStatus',error.message);return}say('authStatus','Signed in successfully.');setUser(data.user)};
+$('logout').onclick=async()=>{const {error}=await client.auth.signOut();if(error){say('uploadStatus',error.message);return}setUser(null);say('authStatus','You have signed out.')};
+client.auth.onAuthStateChange((_event,session)=>{setUser(session?.user||null)});
+async function loadFiles(){if(!currentUser)return;say('uploadStatus','Loading your private files…');const {data,error}=await client.from('gallery_media').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){say('uploadStatus','Could not load files: '+error.message);return}const gallery=$('gallery');gallery.replaceChildren();if(!data.length){gallery.className='empty';gallery.textContent='No files uploaded yet.';say('uploadStatus','Your private gallery is ready.');return}gallery.className='grid';for(const item of data){const {data:link,error:linkError}=await client.storage.from('private-gallery').createSignedUrl(item.object_path,300);const tile=document.createElement('article');tile.className='tile';if(!linkError&&link?.signedUrl){const media=document.createElement((item.mime_type||'').startsWith('video/')?'video':'img');media.src=link.signedUrl;if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata'}else media.alt=item.original_name;tile.append(media)}const name=document.createElement('div');name.textContent=item.original_name;tile.append(name);if(!linkError&&link?.signedUrl){const a=document.createElement('a');a.href=link.signedUrl;a.download=item.original_name;a.textContent='Download';a.style.cssText='display:inline-block;margin:0 8px 10px;color:#123b82;font-size:13px';tile.append(a)}gallery.append(tile)}say('uploadStatus',data.length+' private file(s) loaded.')}
+$('upload').onclick=async()=>{if(!currentUser){say('uploadStatus','Please sign in first.');return}const files=Array.from($('media').files||[]);if(!files.length){say('uploadStatus','Choose photos or videos first.');return}for(const file of files){if(file.size>50*1024*1024){say('uploadStatus',file.name+' is over the 50 MB per-file limit. Skipped.');continue}if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))continue;const path=currentUser.id+'/'+crypto.randomUUID()+'-'+safeName(file.name);say('uploadStatus','Uploading '+file.name+'…');const {error:uploadError}=await client.storage.from('private-gallery').upload(path,file,{contentType:file.type,upsert:false});if(uploadError){say('uploadStatus','Upload failed for '+file.name+': '+uploadError.message);continue}const {error:rowError}=await client.from('gallery_media').insert({user_id:currentUser.id,object_path:path,original_name:file.name,mime_type:file.type,size_bytes:file.size});if(rowError){say('uploadStatus','File uploaded but its gallery record could not be saved. Contact support before retrying: '+rowError.message);continue}}$('media').value='';await loadFiles();say('uploadStatus','Upload task finished. Check that all selected files appear below. Phone originals were not deleted.')};
+refreshSession();
+</script>
+</body></html>
