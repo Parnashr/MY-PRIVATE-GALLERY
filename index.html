@@ -1,32 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123b82">
-  <title>MY PRIVATE GALLERY</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17243b}
-    header{background:#123b82;color:white;padding:22px 18px;text-align:center}
-    main{max-width:760px;margin:34px auto;padding:0 18px}
-    .card{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 28px #102b5014}
-    h1{margin:0 0 8px;font-size:25px}h2{color:#123b82}
-    p{line-height:1.6}.notice{background:#fff7df;border-left:4px solid #d6a326;padding:12px;border-radius:8px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-    a{display:inline-block;background:#123b82;color:white;text-decoration:none;padding:12px 18px;border-radius:10px}
-    footer{text-align:center;color:#66748a;padding:24px;font-size:13px}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b82"><title>MY PRIVATE GALLERY</title>
+<style>
+:root{--blue:#123b82;--gold:#d6a326;--ink:#17243b;--muted:#68758a;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#102e68,var(--blue));color:white;padding:22px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.sub{font-size:13px;opacity:.85;margin-top:5px}
+main{max-width:1080px;margin:26px auto;padding:0 18px}.welcome{background:white;padding:22px;border-radius:18px;box-shadow:0 8px 26px #102b5010}
+h1{font-size:24px;margin:0 0 8px}p{line-height:1.55}.warning{background:#fff6dc;border-left:4px solid var(--gold);padding:12px 14px;border-radius:9px;color:#624b12;font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input{flex:1;min-width:190px}
+input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d6deeb;background:white}
+button,.pick{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:700}.pick{display:inline-block;padding:12px 16px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.tile{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #102b5010}.tile img,.tile video{width:100%;height:145px;object-fit:cover;display:block;background:#e6ebf4}.tile div{padding:9px;font-size:13px;overflow-wrap:anywhere}
+.empty{background:white;border:1px dashed #b8c5d9;border-radius:16px;text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
+@media(max-width:600px){header{padding:18px}.welcome{padding:18px}h1{font-size:21px}}
+</style></head>
 <body>
-  <header><h1>MY PRIVATE GALLERY</h1><div>Your personal photo & video space</div></header>
-  <main><section class="card">
-    <h2>Welcome</h2>
-    <p>This is the starting website for MY PRIVATE GALLERY. The Android app and website are planned to use the same secure account and gallery.</p>
-    <p class="notice"><strong>Private media:</strong> Sign-in, secure cloud storage and sync are not connected yet. Do not upload personal photos or videos to this starter page.</p>
-    <h2>Planned features</h2>
-    <p>Photo and video albums · Favorites · Search · Editing · Makeup tools · Video editing · Backup and sync.</p>
-    <div class="actions"><a href="https://github.com/Parnashr/MY-PRIVATE-GALLERY">Project source</a></div>
-  </section></main>
-  <footer>MY PRIVATE GALLERY · Private by design</footer>
-</body>
-</html>
+<header><div><div class="brand">MY PRIVATE GALLERY</div><div class="sub">Your personal photo & video space</div></div><div class="sub">Android + Website project</div></header>
+<main>
+<section class="welcome"><h1>Welcome to your gallery</h1>
+<p>A clean place to organise your photo and video memories. This is the first working website preview.</p>
+<div class="warning"><strong>Privacy notice:</strong> This preview only displays files you select temporarily in this browser tab. It does not upload, back up, or sync files. Do not use a shared device for private media.</div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search selected files…" aria-label="Search selected files"><label class="pick" for="media">Choose photos & videos</label><input id="media" type="file" accept="image/*,video/*" multiple hidden></div>
+<div id="count" class="sub" style="color:#68758a;margin-bottom:12px">No files selected</div>
+<div id="gallery" class="empty">Choose photos or videos to preview them here. Your originals remain on your phone.</div>
+</section>
+</main><footer>MY PRIVATE GALLERY · Private by design · Preview only</footer>
+<script>
+const picker=document.getElementById('media'),gallery=document.getElementById('gallery'),count=document.getElementById('count'),search=document.getElementById('search');let items=[];
+picker.addEventListener('change',()=>{items.forEach(x=>URL.revokeObjectURL(x.url));items=Array.from(picker.files||[]).map(file=>({file,url:URL.createObjectURL(file)}));render()});
+search.addEventListener('input',render);
+function render(){const q=search.value.trim().toLowerCase(),shown=items.filter(x=>x.file.name.toLowerCase().includes(q));count.textContent=items.length?items.length+' file(s) selected in this tab':'No files selected';gallery.className=shown.length?'grid':'empty';gallery.replaceChildren();if(!shown.length){gallery.textContent=items.length?'No matching files.':'Choose photos or videos to preview them here. Your originals remain on your phone.';return}
+shown.forEach(x=>{const tile=document.createElement('article');tile.className='tile';const media=document.createElement(x.file.type.startsWith('video/')?'video':'img');media.src=x.url;if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata'}else media.alt=x.file.name;const name=document.createElement('div');name.textContent=x.file.name;tile.append(media,name);gallery.append(tile)})}
+window.addEventListener('pagehide',()=>items.forEach(x=>URL.revokeObjectURL(x.url)));
+</script></body></html>
