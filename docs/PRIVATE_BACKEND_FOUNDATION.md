@@ -53,3 +53,11 @@ A free backend plan cannot be assumed to provide 250 GB of private cloud storage
 ## Current user safety notice
 
 Until signup and two-account isolation are successfully tested, do not upload personal photos or videos to this project's cloud gallery. The existing Android APK is only a starter build.
+
+
+## Latest implementation note (17 December 2026)
+
+- Website gallery loading now uses a request-generation guard. If the signed-in account changes while an older gallery query or signed-URL request is still running, the stale result is discarded instead of being rendered into the newly signed-in account's screen. This is a client-side privacy hardening measure; it does not replace RLS and Storage ownership policies.
+- Supabase security checks were run again after this change and returned no current security findings.
+- Android SDK research found that Supabase's Kotlin SDK v4 is currently a public alpha (4.0.0-alpha-1) with a Maven/package namespace change to io.supabase. The last stable line shown by its release page is 3.9.0. The app will not blindly adopt an alpha dependency; Android auth implementation will use a pinned, verified dependency set and be built/tested before it is described as working.
+- The official Kotlin reference documents email/password login, auth session-state observation, private Storage downloads, upload progress, and resumable upload pause/resume. These APIs will be integrated in stages, with account isolation retained as the priority.
