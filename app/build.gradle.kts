@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.myprivategallery"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.myprivategallery"
@@ -34,6 +34,16 @@ kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
     }
+}
+
+configurations.configureEach {
+    resolutionStrategy.force(
+        "androidx.browser:browser:1.9.0",
+        "androidx.lifecycle:lifecycle-runtime-compose:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4",
+        "co.touchlab:kermit-android:2.0.5",
+        "co.touchlab:kermit-core-android:2.0.5"
+    )
 }
 
 dependencies {
